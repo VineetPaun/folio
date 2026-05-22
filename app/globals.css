@@ -6,6 +6,8 @@
 
 @theme inline {
     --font-heading: var(--font-serif);
+    --font-sans: var(--font-sans);
+    --font-mono: var(--font-mono);
     --font-serif: var(--font-serif);
     --color-sidebar-ring: var(--sidebar-ring);
     --color-sidebar-border: var(--sidebar-border);
@@ -48,6 +50,9 @@
 }
 
 :root {
+    --font-sans: ui-sans-serif, system-ui, sans-serif;
+    --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
     --background: oklch(1 0 0);
     --foreground: oklch(0.145 0 0);
     --card: oklch(1 0 0);

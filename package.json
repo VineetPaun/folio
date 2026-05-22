@@ -5,6 +5,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack",
+    "dev:convex": "npx convex dev",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
@@ -12,9 +13,14 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@convex-dev/better-auth": "^0.12.2",
+    "@openrouter/sdk": "^0.12.35",
     "@phosphor-icons/react": "^2.1.10",
+    "better-auth": "^1.6.11",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
+    "convex": "^1.39.1",
+    "convex-helpers": "^0.1.118",
     "next": "16.1.7",
     "next-themes": "^0.4.6",
     "radix-ui": "^1.4.3",
