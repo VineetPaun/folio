@@ -4,7 +4,15 @@ import { useQuery, useMutation } from "convex/react"
 import { api } from "@/convex/_generated/api"
 import { use, useEffect } from "react"
 import MinimalPro from "@/components/portfolio/templates/MinimalPro"
+import DeveloperPro from "@/components/portfolio/templates/DeveloperPro"
 import { SpinnerGap } from "@phosphor-icons/react"
+
+const TEMPLATES = {
+  "minimal-pro": MinimalPro,
+  "developer-pro": DeveloperPro,
+} as const
+
+type TemplateSlug = keyof typeof TEMPLATES
 
 export default function PortfolioPage({
   params,
@@ -88,8 +96,10 @@ export default function PortfolioPage({
     )
   }
 
+  const TemplateComponent = TEMPLATES[portfolio.templateSlug as TemplateSlug] || MinimalPro
+
   return (
-    <MinimalPro
+    <TemplateComponent
       profile={profile ?? undefined}
       experience={experience ?? []}
       skills={skills ?? []}

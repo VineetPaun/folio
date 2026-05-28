@@ -17,6 +17,7 @@ import {
   SignOut,
   List,
   X,
+  Palette,
 } from "@phosphor-icons/react"
 import type { Id } from "@/convex/_generated/dataModel"
 import { useState } from "react"
@@ -29,6 +30,7 @@ interface DashboardSidebarProps {
 
 const NAV_ITEMS = [
   { href: "/dashboard", label: "Overview", icon: List },
+  { href: "/editor/design", label: "Design", icon: Palette },
   { href: "/editor/profile", label: "Profile", icon: User },
   { href: "/editor/experience", label: "Experience", icon: Briefcase },
   { href: "/editor/education", label: "Education", icon: GraduationCap },
