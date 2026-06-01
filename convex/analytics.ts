@@ -49,7 +49,7 @@ export const getAnalytics = query({
     const byCountry: Record<string, number> = {}
 
     for (const view of views) {
-      const date = new Date(view.viewedAt).toISOString().split("T")[0]
+      const date = new Date(view.viewedAt).toISOString().split("T")[0]!
       byDate[date] = (byDate[date] ?? 0) + 1
 
       if (view.referrer) {
@@ -96,9 +96,9 @@ export const getViewsTimeline = query({
     for (let i = daysBack - 1; i >= 0; i--) {
       const date = new Date(Date.now() - i * 24 * 60 * 60 * 1000)
         .toISOString()
-        .split("T")[0]
+        .split("T")[0]!
       const count = views.filter(
-        (v) => new Date(v.viewedAt).toISOString().split("T")[0] === date
+        (v) => new Date(v.viewedAt).toISOString().split("T")[0]! === date
       ).length
       timeline.push({ date, views: count })
     }
